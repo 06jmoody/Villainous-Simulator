@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Villainous Simulator</title>
+    <link href = "Logo.png" rel = "icon">
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body draggable = "false" ondragstart = "return(false)" onload = "create()">
+    <div id = "head">
+      <label id = "lAuto" for = "auto">Auto:</label>
+      <input id = "auto" type = "range" min = "0" max = "1" value = "0" onpointerdown = "modeVal()" onclick = "modeFlip()">
+      <h1 id = "h">Villainous Simulator</h1>
+      <a id = "handPage" href = "https://45591163-6d77-4e12-b4cf-daf08bc3e9c3.websites.juicemind.com/" target = "_blank">Hand</a>
+      <label id = "lcurVil" for = "curVil">Villain: </label>
+      <select id = "curVil" name = "curVil" onchange = "create()">
+        <optgroup label = "The Worst Takes All">
+          <option value = "Captain Hook">Captain Hook</option>
+          <option value = "Jafar">Jafar</option>
+          <option value = "Maleficent">Maleficent</option>
+          <option value = "Prince John">Prince John</option>
+          <option value = "Queen of Hearts">Queen of Hearts</option>
+          <option value = "Ursula">Ursula</option>
+        </optgroup>
+        <optgroup label = "Wicked To The Core">
+          <option value = "Dr. Facilier">Dr. Facilier</option>
+          <option value = "Evil Queen">Evil Queen</option>
+          <option value = "Hades">Hades</option>
+        </optgroup>
+        <optgroup label = "Evil Comes Prepared">
+          <option value = "Ratigen">Ratigen</option>
+          <option value = "Scar">Scar</option>
+          <option value = "Yzma">Yzma</option>
+        </optgroup>
+        <optgroup label = "Perfected Wretched">
+          <option value = "Cruella De Vil">Cruella De Vil</option>
+          <option value = "Mother Gothel">Mother Gothel</option>
+          <option value = "Pete">Pete</option>
+        </optgroup>
+        <optgroup label = "Dispicable Plots">
+          <option value = "Gaston">Gaston</option>
+          <option value = "Horned King">Horned King</option>
+          <option value = "Lady Tremaine">Lasy Tremaine</option>
+        </optgroup>
+        <optgroup label = "Bigger And Badder">
+          <option value = "Lotso">Lotso</option>
+          <option value = "Madame Mim">Madame Mim</option>
+          <option value = "Syndrome">Syndrome</option>
+        </optgroup>
+        <optgroup label = "Filled With Fright">
+          <option value = "Oogie Boogie">Oogie Boogie</option>
+        </optgroup>
+        <optgroup label = "Sugar And Spite">
+          <option value = "King Candy">King Candy</option>
+          <option value = "Shere Khan">Shere Khan</option>
+        </optgroup>
+        <optgroup label = "Treacherous Tides">
+          <option value = "Davy Jones">Davy Jones</option>
+          <option value = "Tamatoa">Tamatoa</option>
+        </optgroup>
+        <optgroup label = "Success At Any Cost">
+          <option value = "Ernesto De La Cruz">Ernesto De La Cruz</option>
+          <option value = "Prince Hans">Prince Hans</option>
+        </optgroup>
+        <optgroup label = "Come, We Fly!">
+          <option value = "Sanderson Sisters">Sanderson Sisters</option>
+        </optgroup>
+        <optgroup label = "Custom">
+          <option value = "The Overlord">The Overlord</option>
+          <option value = "Sauron">Sauron</option>
+          <option value = "The Wizard of Oz">The Wizard of Oz</option>
+          <option value = "Mrs. Krum">Mrs. Krum</option>
+          <option selected value = "Custom">Custom</option>
+        </optgroup>
+      </select>
+    </div>
+    
+    <div id = "realm">
+      <button onclick = "test()">TEST</button>
+      <div id = "cauldron"></div>
+      <div id = "tokenSupply"></div>
+      <div id = "vDeck">Deck</div>
+      <div id = "fDeck">Fate Deck</div>
+      <div id = "vDiscardPile" onclick = "disClick(this)">Discard Pile</div>
+      <div id = "fDiscardPile">Fate Discard Pile</div>
+
+      <button id = "endTurn" onclick = "endTurn()">End Turn</button>
+      <button id = "fated" onclick = "fated()">Fate</button>
+      <img id = "board" src = "Captain_Hook/Realm.webp">
+      <div id = "l1" class = "realLoc">
+        
+        <div id = "l1t" class = "cardLoc top" onclick = "locClick(this)"></div>
+        <div id = "l1b" class = "cardLoc bottom" onclick = "locClick(this)"></div>  
+        <div id = "l1ta" class = "actRow art"></div>
+        <div id = "l1ba" class = "actRow arb"></div>
+        <img id = "mover">
+      </div>
+      
+      <div id = "l2" class = "realLoc">
+        
+        <div id = "l2t" class = "cardLoc top" onclick = "locClick(this)"></div>
+        <div id = "l2b" class = "cardLoc bottom" onclick = "locClick(this)"></div>
+        <div id = "l2ta" class = "actRow art"></div>
+        <div id = "l2ba" class = "actRow arb"></div>
+      </div>
+      
+      <div id = "l3" class = "realLoc">
+        
+        <div id = "l3t" class = "cardLoc top" onclick = "locClick(this)"></div>
+        <div id = "l3b" class = "cardLoc bottom" onclick = "locClick(this)"></div>
+        <div id = "l3ta" class = "actRow art"></div>
+        <div id = "l3ba" class = "actRow arb"></div>
+      </div>
+      
+      <div id = "l4" class = "realLoc">
+        
+        <div id = "l4t" class = "cardLoc top" onclick = "locClick(this)"></div>
+        <div id = "l4b" class = "cardLoc bottom" onclick = "locClick(this)"></div>
+        <div id = "l4ta" class = "actRow art"></div>
+        <div id = "l4ba" class = "actRow arb"></div>
+      </div>
+    
+      <div id = "reveal"></div>
+      <div id = "hand"></div>
+      <div id = "vPower">
+        <b id = "pCount">0</b>
+      </div>
+      <div id = "pPlus" onclick = "gain1()"><b>+</b></div>
+      <div id = "pMinus" onclick = "lose1()"><b>-</b></div>
+
+      <div id = "customActions">
+        <img id = "cg1" class = "cdAct" src = "actions/Gain 1.png" onpointerdown = "actCopy(this)">
+        <img id = "cg2" class = "cdAct" src = "actions/Gain 2.png" onpointerdown = "actCopy(this)">
+        <img id = "cg3" class = "cdAct" src = "actions/Gain 3.png" onpointerdown = "actCopy(this)">
+        <img id = "cpl" class = "cdAct" src = "actions/Play.png" onpointerdown = "actCopy(this)">
+        <img id = "cmia" class = "cdAct" src = "actions/Move I-A.png" onpointerdown = "actCopy(this)">
+        <img id = "cdis" class = "cdAct" src = "actions/Discard.png" onpointerdown = "actCopy(this)">
+        <img id = "cfa" class = "cdAct" src = "actions/Fate.png" onpointerdown = "actCopy(this)">
+        <img id = "cvan" class = "cdAct" src = "actions/Vanquish.png" onpointerdown = "actCopy(this)">
+        <img id = "cmh" class = "cdAct" src = "actions/Move Hero.png" onpointerdown = "actCopy(this)">
+        <img id = "cbp" class = "cdAct" src = "actions/Brew Poison.png" onpointerdown = "actCopy(this)">
+        <div class = "clockCon" onpointerdown = "lockCopy(this)">
+          <img id = "cbp" class = "clock" src = "Tokens/Lock.png">
+        </div>
+      </div>
+    </div>
+    <button id = "endDiscard" onclick = "endDisAct()">End Discard</button>
+    <button id = "performVan" onclick = "vanquish()">Vanquish</button>
+    <div id = "findCardCon">
+    <button id = "searchC" onclick = "find()">🔎︎</button>
+    <input id = "findCard" type = "text" oninput = "cardSearch()">
+    </div>
+    <button id = "searchX" onclick = "searchFlip()">🔎︎</button>
+    <button id = "handX" onclick = "handFlip()">
+      <img src = "handX.png">
+    </button>
+    <div id = "findResults"></div>
+    <div id = "cardMenu" onclick = "hideMenu()">
+      <ul>
+        <li onclick = "menuFlip()">Flip Card</li>
+        <li onclick = "menuDiscard()">Discard Card</li>
+        <li onclick = "menuDeck()" onmouseenter = "cm2()" onmouseleave = "hideMenu2()">Return to Deck</li>
+        <li onclick = "menuDraw()">Draw</li>
+        <hr class = "cmd"</hr>
+        <li id = "cml1" onclick = "menuSnap('l1')">Jolly Roger</li>
+        <li id = "cml2" onclick = "menuSnap('l2')">Skull Rock</li>
+        <li id = "cml3" onclick = "menuSnap('l3')">Mermaid Lagoon</li>
+        <li id = "cml4" onclick = "menuSnap('l4')">Hangman's Tree</li>
+      </ul>
+    </div>
+    <div id = "cardMenu2" onmouseenter = "cm2()" onmouseleave = "hideMenu2()" onclick = "hideMenu()">
+      <ul>
+        <li onclick = "menuDeck('t')">Top</li>
+        <li onclick = "menuDeck('b')">Bottom</li>
+        <li onclick = "menuDeck('r')">Shuffle</li>
+      </ul>
+    </div>
+    <div id = "customMenu">
+      <label for = "cColor" class = "fileLabel">Villain Color</label>
+      <input id = "cColor" name = "cColor" class = "hide" type = "color" oninput = "custom()">
+      <label for = "cRealm" class = "fileLabel">Realm</label>
+      <input id = "cRealm" class = "hide" type = "file" onchange="custom('realm')">
+      <label for = "cMover" class = "fileLabel">Mover</label>
+      <input id = "cMover" class = "hide" type = "file" onchange="custom('mover')">
+      <button id = "cnvCard" class = "fileLabel">New Card</button>
+      <label for = "cBack" class = "fileLabel">Card Back</label>
+      <input id = "cBack" class = "hide" type = "file" onchange="custom('back')">
+      <button id = "cnfCard" class = "fileLabel">New Fate Card</button>
+      <label for = "cFBack" class = "fileLabel">Fate Card Back</label>
+      <input id = "cFBack" class = "hide" type = "file" onchange="custom('fBack')">
+      <div class = "cDecks">
+        <h3>Deck</h3>
+        <ul class = "cDeck">
+          <li>Placeholder × 30</li>
+        </ul>
+        <h3>Fate Deck</h3>
+        <ul class = "cDeck">
+          <li>Placeholder × 15</li>
+        </ul>
+      </div>
+      <div id = "cNewCard">
+        <label for = "cncCost">Card Cost: </label>
+        <input name = "cncCost" type = "number">
+        <label for = "cRealm" class = "fileLabel">Card Image</label>
+        <input id = "cRealm" class = "hide" type = "file" onchange="custom('card')">
+        <label for = "cncName">Card Name: </label>
+        <input name = "cncName" type = "text">
+        <label for = "cncType">Card Type: </label>
+        <select name = "cncType">
+          <option>Ally</option>
+          <option>Item</option>
+          <option>Effect</option>
+          <option>Condition</option>
+          <option>Hero</option>
+        </select>
+        <label for = "cncStr">Strength: </label>
+        <input name = "cncStr" type = "number">
+        <label for = "cncf">Fate: </label>
+        <input name = "cncf" type = "checkbox">
+        <label for = "cncf">Attachable: </label>
+        <input name = "cncf" type = "checkbox"><br>
+        <label for = "cncCop">Copies: </label>
+        <input name = "cncCop" type = "number">
+        <button class = "fileLabel">Add Card</button>
+      </div>
+    </div>
+    
+    <div id = "imgLib"></div>
+    <script type = "module" src="script.js"></script>
+  </body>
+</html>
