@@ -183,9 +183,9 @@ function lose1(){
 
 export function file_(name){
   const nameWords = name.split(" ");
-  let fName = nameWords[0];
+  let fName = nameWords[0].toLowerCase();
   for(let i = 1; i < nameWords.length; i++){
-    fName += "_" + nameWords[i];
+    fName += "_" + nameWords[i].toLowerCase();
   }
   return fName;
 }
@@ -193,7 +193,7 @@ export function file_(name){
 export function getImage(s){
   const imgName = file_(s.name);
   const imgFolder = file_(s.villain);
-  return "Villains/" + imgFolder + "/" + s.f + "Cards" +"/" + imgName + "." + s.fileType;
+  return "Villains/" + imgFolder + "/" + s.f + "cards" +"/" + imgName + "." + s.fileType;
 }
 
 function flip(sel){
@@ -205,7 +205,7 @@ function flip(sel){
   }
   setTimeout(function(){
     if(sel.faceup){
-      sel.style.backgroundImage = "url(Villains/" + file_(sel.villain) + "/" + sel.f + "Cards/Back." + sel.fileType + ")";
+      sel.style.backgroundImage = "url(Villains/" + file_(sel.villain) + "/" + sel.f + "cards/Back." + sel.fileType + ")";
     }else{
       sel.style.backgroundImage = "url(" + getImage(sel) + ")";
     }

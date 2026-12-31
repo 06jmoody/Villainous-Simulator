@@ -139,7 +139,7 @@ function createCard(d,v,t,c,n,a,s,o,ft){
     img.light = false;
     img.attached = null;
     img.location = img.f + "Deck";
-    img.style.backgroundImage = "URL('Villains/" +  file_(img.villain) + "/" + img.f + "Cards/Back." + ft + "')";
+    img.style.backgroundImage = "URL('Villains/" +  file_(img.villain) + "/" + img.f + "cards/Back." + ft + "')";
     img.style.backgroundSize = "cover";
     img.classList.add("card");
     img.setAttribute("draggable","false");
@@ -282,7 +282,7 @@ export function drawCards(num){
       while(vDiscardPile.children.length > 0){
         const dCard = vDiscardPile.children[0];
         dCard.faceup = false;
-        dCard.style.backgroundImage = "URL('Villains/" +  file_(dCard.villain) + "/" + dCard.f + "Cards/Back." + dCard.fileType + "')";
+        dCard.style.backgroundImage = "URL('Villains/" +  file_(dCard.villain) + "/" + dCard.f + "cards/Back." + dCard.fileType + "')";
         vDeck.appendChild(dCard);
       }
       shuffle("vDeck");
@@ -294,7 +294,7 @@ export function drawCards(num){
     topCard.style.backgroundImage = "URL(" + getImage(topCard) + ")";
     if(hand.offsetTop != (window.innerHeight - 275)){
       topCard.faceup = false;
-      topCard.style.backgroundImage = "URL('Villains/" +  file_(topCard.villain) + "/" + topCard.f + "Cards/Back." + topCard.fileType + "')";
+      topCard.style.backgroundImage = "URL('Villains/" +  file_(topCard.villain) + "/" + topCard.f + "cards/Back." + topCard.fileType + "')";
     }      
     if(topCard.action != null){
       topCard.firstChild.style.display = "block";
@@ -800,7 +800,7 @@ function handFlip(){
     pPlus.style.borderBottomLeftRadius = "0px";
     pMinus.style.borderBottomRightRadius = "0px";
     for(let i = 0; i < hand.children.length; i++){
-      hand.children[i].style.backgroundImage = "URL('Villains/" +  file_(hand.children[i].villain) + "/" + hand.children[i].f + "Cards/Back." + hand.children[i].fileType + "')";
+      hand.children[i].style.backgroundImage = "URL('Villains/" +  file_(hand.children[i].villain) + "/" + hand.children[i].f + "cards/Back." + hand.children[i].fileType + "')";
       hand.children[i].faceup = false;
     }
   }else{
